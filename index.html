@@ -17,6 +17,8 @@
 <meta property="og:image:height" content="1200">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://frosti71fros-pixel.github.io/pasha-anton/img/og-duo.jpg">
+<link rel="preload" as="image" href="img/head-pasha.webp" type="image/webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/head-anton.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -871,11 +873,11 @@
     if (reduce) { pl.remove(); root.classList.remove('pl-on'); return; }
     // заранее грузим все пары, чтобы склейки шли без пустых кадров
     var imgs = [], loaded = 0;
-    ST.forEach(function(s){ ['pasha', 'anton'].forEach(function(w){ var im = new Image(); im.onload = im.onerror = function(){ loaded++; }; im.src = 'img/pack/' + s[0] + '_' + w + '.jpg'; imgs.push(im); var mk = new Image(); mk.src = 'img/pack/' + s[0] + '_' + w + '-mask.png'; imgs.push(mk); }); });
+    ST.forEach(function(s){ ['pasha', 'anton'].forEach(function(w){ var im = new Image(); im.onload = im.onerror = function(){ loaded++; }; im.src = 'img/pack/' + s[0] + '_' + w + '.webp'; imgs.push(im); var mk = new Image(); mk.src = 'img/pack/' + s[0] + '_' + w + '-mask.png'; imgs.push(mk); }); });
     var i = 0, pageReady = false, t0 = performance.now();
     addEventListener('load', function(){ pageReady = true; });
     function show(k){
-      [[P, 'pasha'], [A, 'anton']].forEach(function(x){ var b = 'img/pack/' + ST[k][0] + '_' + x[1]; x[0].src = b + '.jpg'; x[0].style.webkitMaskImage = x[0].style.maskImage = 'url(' + b + '-mask.png)'; });
+      [[P, 'pasha'], [A, 'anton']].forEach(function(x){ var b = 'img/pack/' + ST[k][0] + '_' + x[1]; x[0].src = b + '.webp'; x[0].style.webkitMaskImage = x[0].style.maskImage = 'url(' + b + '-mask.png)'; });
       st.textContent = ST[k][1]; n.textContent = '0' + (k + 1) + ' / 05'; bar.style.width = ((k + 1) * 20) + '%';
       pl.classList.remove('cut'); void pl.offsetWidth; pl.classList.add('cut');
     }
@@ -898,16 +900,16 @@
   <svg class="ic-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
 </button>
 <a class="home" id="home" href="#hero" aria-label="На первый экран">
-  <span class="hm-h"><img src="img/head-pasha.png" alt=""><i style="left:15%;top:56%;width:17%"></i><i style="left:43%;top:56%;width:17%"></i></span>
-  <span class="hm-h"><img src="img/head-anton.png" alt=""><i style="left:51.5%;top:58%;width:14%"></i><i style="left:82%;top:58.5%;width:14%"></i></span>
+  <span class="hm-h"><img src="img/head-pasha.webp" alt=""><i style="left:15%;top:56%;width:17%"></i><i style="left:43%;top:56%;width:17%"></i></span>
+  <span class="hm-h"><img src="img/head-anton.webp" alt=""><i style="left:51.5%;top:58%;width:14%"></i><i style="left:82%;top:58.5%;width:14%"></i></span>
 </a>
 <section class="arcade" id="arcade" aria-label="Мини-игры" hidden>
   <div class="ar-side">
     <span class="mono ar-k">[ <b>ARCADE_</b> мини-игры ]</span>
     <p class="ar-lead">Устал листать кейсы? Передохни — поиграй в&nbsp;игрушки</p>
     <div class="ar-who mono"><span class="ar-who-k">Играю за</span>
-      <button type="button" data-who="pasha" aria-pressed="true" style="--c:#ff6a13"><img src="img/head-pasha.png" alt="">PASHA_</button>
-      <button type="button" data-who="anton" aria-pressed="false" style="--c:#ff2b2b"><img src="img/head-anton.png" alt="">ANTON_</button>
+      <button type="button" data-who="pasha" aria-pressed="true" style="--c:#ff6a13"><img src="img/head-pasha.webp" alt="">PASHA_</button>
+      <button type="button" data-who="anton" aria-pressed="false" style="--c:#ff2b2b"><img src="img/head-anton.webp" alt="">ANTON_</button>
     </div>
     <ol class="ar-list" id="arList"></ol>
     <p class="mono ar-keys" id="arKeys"></p>
@@ -917,7 +919,7 @@
     <div class="ar-bar mono"><span class="ar-bar-l"><button class="ar-play" id="arPlay" type="button">▶ Старт</button><span id="arName"></span></span><span>Счёт <b id="arScore">0</b> · Рекорд <b id="arBest">0</b></span></div>
     <div class="ar-screen"><canvas id="arCv"></canvas></div>
     <div class="ar-pop" id="arPop" hidden>
-      <img class="ar-pop-h" src="img/head-pasha.png" alt="">
+      <img class="ar-pop-h" src="img/head-pasha.webp" alt="">
       <div class="ar-pop-b">
         <span class="mono ar-pop-k"></span>
         <p class="ar-pop-t"></p>
@@ -928,7 +930,7 @@
   </div>
 </section>
 <nav class="menu" id="menu" aria-label="Меню" hidden>
-  <div class="dvd" aria-hidden="true"><img class="dvd-h" src="img/head-pasha.png" alt=""><img class="dvd-h" src="img/head-anton.png" alt="">
+  <div class="dvd" aria-hidden="true"><img class="dvd-h" src="img/head-pasha.webp" alt=""><img class="dvd-h" src="img/head-anton.webp" alt="">
     <div class="dvd-say" style="--c:#ff6a13"><b>PASHA_:</b> <span></span></div><div class="dvd-say" style="--c:#ff2b2b"><b>ANTON_:</b> <span></span></div></div>
   <ol class="menu-list">
     <li><a href="#top" data-i="0"><span class="mono">01</span>Creative Duo</a></li>
@@ -952,11 +954,11 @@
       <h1 class="title t1">Creative Duo</h1>
       <p class="title t2" aria-hidden="true">Pasha &amp; Anton</p>
       <div class="hh hh-pasha" style="--c:#ff6a13">
-        <img src="img/head-pasha.png" width="1257" height="1400" alt="Паша — 3D-голова в розовой шапке с рыжей бородой">
+        <img src="img/head-pasha.webp" width="1257" height="1400" alt="Паша — 3D-голова в розовой шапке с рыжей бородой">
         <span class="trk" aria-hidden="true"><i class="mono">TRK_01</i></span>
       </div>
       <div class="hh hh-anton" style="--c:#ff2b2b">
-        <img src="img/head-anton.png" width="1378" height="1400" alt="Антон — 3D-голова в чёрной шапке с усами">
+        <img src="img/head-anton.webp" width="1378" height="1400" alt="Антон — 3D-голова в чёрной шапке с усами">
         <span class="trk" aria-hidden="true"><i class="mono">TRK_02</i></span>
       </div>
       <div class="bubble bubble-pasha" style="--c:#ff6a13" aria-hidden="true">
@@ -979,9 +981,9 @@
       <div class="s2-head">
         <h2 class="s2-title">All cases</h2>
         <div class="s2-tabs" role="tablist" aria-label="Чьи кейсы">
-          <button class="s2-tab" type="button" role="tab" data-tab="both" aria-selected="true" style="--c:#ff6a13" aria-label="Все кейсы"><span class="tb-h"><img src="img/head-pasha.png" alt=""><img src="img/head-anton.png" alt=""></span><span class="tb-l">Все кейсы </span><sup class="tb-n"></sup></button>
-          <button class="s2-tab" type="button" role="tab" data-tab="pasha" aria-selected="false" style="--c:#ff6a13" aria-label="Кейсы Паши"><span class="tb-h"><img src="img/head-pasha.png" alt=""></span><span class="tb-l">Кейсы Паши </span><sup class="tb-n"></sup></button>
-          <button class="s2-tab" type="button" role="tab" data-tab="anton" aria-selected="false" style="--c:#ff2b2b" aria-label="Кейсы Антона"><span class="tb-h"><img src="img/head-anton.png" alt=""></span><span class="tb-l">Кейсы Антона </span><sup class="tb-n"></sup></button>
+          <button class="s2-tab" type="button" role="tab" data-tab="both" aria-selected="true" style="--c:#ff6a13" aria-label="Все кейсы"><span class="tb-h"><img src="img/head-pasha.webp" alt=""><img src="img/head-anton.webp" alt=""></span><span class="tb-l">Все кейсы </span><sup class="tb-n"></sup></button>
+          <button class="s2-tab" type="button" role="tab" data-tab="pasha" aria-selected="false" style="--c:#ff6a13" aria-label="Кейсы Паши"><span class="tb-h"><img src="img/head-pasha.webp" alt=""></span><span class="tb-l">Кейсы Паши </span><sup class="tb-n"></sup></button>
+          <button class="s2-tab" type="button" role="tab" data-tab="anton" aria-selected="false" style="--c:#ff2b2b" aria-label="Кейсы Антона"><span class="tb-h"><img src="img/head-anton.webp" alt=""></span><span class="tb-l">Кейсы Антона </span><sup class="tb-n"></sup></button>
         </div>
         <span class="s2-swipe" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 5l7 7-7 7"/></svg></span>
       </div>
@@ -1007,7 +1009,7 @@
     <!-- ниже — личные награды: голова и список рядом; наведение — за колонкой прокручивается сайт героя -->
     <div class="s4" id="s4">
       <div class="s4-col" data-who="pasha" style="--c:#ff6a13">
-        <div class="s4-head"><img src="img/head-pasha.png" width="1257" height="1400" alt="Паша — 3D-голова в розовой шапке с рыжей бородой"></div>
+        <div class="s4-head"><img src="img/head-pasha.webp" width="1257" height="1400" alt="Паша — 3D-голова в розовой шапке с рыжей бородой"></div>
         <div class="s4-info">
           <span class="mono s4-k s4-role">[ <b>CREATIVE_</b> ]</span>
           <h2 class="s4-name">Pasha</h2>
@@ -1016,7 +1018,7 @@
         </div>
       </div>
       <div class="s4-col" data-who="anton" style="--c:#ff2b2b">
-        <div class="s4-head"><img src="img/head-anton.png" width="1378" height="1400" alt="Антон — 3D-голова в чёрной шапке с усами"></div>
+        <div class="s4-head"><img src="img/head-anton.webp" width="1378" height="1400" alt="Антон — 3D-голова в чёрной шапке с усами"></div>
         <div class="s4-info">
           <span class="mono s4-k s4-role">[ <b>ART DIRECTOR_</b> ]</span>
           <h2 class="s4-name">Anton</h2>
@@ -1032,7 +1034,7 @@
   <section class="pf" id="pf" role="dialog" aria-modal="true" aria-labelledby="pfName" hidden>
     <button class="pf-x" type="button" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="pf-in">
-      <div class="pf-head"><div class="pf-say mono" id="pfSay" aria-hidden="true"><b id="pfSayK"></b><span class="ps-t"></span></div><img id="pfHead" src="img/head-pasha.png" alt=""></div>
+      <div class="pf-head"><div class="pf-say mono" id="pfSay" aria-hidden="true"><b id="pfSayK"></b><span class="ps-t"></span></div><img id="pfHead" src="img/head-pasha.webp" alt=""></div>
       <div class="pf-info">
         <span class="mono pf-k" id="pfRole"></span>
         <h2 class="pf-name" id="pfName"></h2>
@@ -1046,17 +1048,17 @@
 
   <!-- 5. Кому написать -->
   <section class="scr s5" id="s5" aria-label="Контакты">
-    <h2 class="s5-title">Contact <span class="s5-vid" aria-hidden="true"><video src="img/contact.mp4" autoplay muted loop playsinline preload="auto"></video></span> us</h2>
+    <h2 class="s5-title">Contact <span class="s5-vid" aria-hidden="true"><video id="s5vid" src="img/contact.mp4" muted loop playsinline preload="none"></video></span> us</h2>
     <div class="s5-row">
       <a class="pick" href="https://t.me/cherkun" target="_blank" rel="noopener" style="--c:#ff6a13">
         <span class="pick-say mono" aria-hidden="true"><b>PASHA_:</b><span class="ps-t"></span></span>
-        <img src="img/head-pasha.png" width="1257" height="1400" alt="Паша">
+        <img src="img/head-pasha.webp" width="1257" height="1400" alt="Паша">
         <span class="pick-go">Написать Паше <svg class="tg-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.1 1.8 11.6c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg></span>
         <span class="mono pick-at">идея, стратегия, тендеры</span>
       </a>
       <a class="pick" href="https://t.me/veji7" target="_blank" rel="noopener" style="--c:#ff2b2b">
         <span class="pick-say mono" aria-hidden="true"><b>ANTON_:</b><span class="ps-t"></span></span>
-        <img src="img/head-anton.png" width="1378" height="1400" alt="Антон">
+        <img src="img/head-anton.webp" width="1378" height="1400" alt="Антон">
         <span class="pick-go">Написать Антону <svg class="tg-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.7.8l-4.8-3.6-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.5 13.1 1.8 11.6c-1-.3-1-1 .2-1.5L20.5 3c.9-.3 1.6.2 1.4 1.3z"/></svg></span>
         <span class="mono pick-at">визуал, шрифты, айдентика</span>
       </a>
@@ -1071,15 +1073,15 @@
   </div>
 
   <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Сайт" hidden>
-    <div class="lb-head"><img id="lbHead" src="img/head-pasha.png" alt=""></div>
+    <div class="lb-head"><img id="lbHead" src="img/head-pasha.webp" alt=""></div>
     <div class="screen screen-pasha" data-who="pasha">
       <div class="chrome mono"><i></i><i></i><i></i><span>pavel-cherkun.github.io/cherkun</span></div>
-      <div class="vp"><img src="img/site-pasha.jpg" alt="Сайт Паши — CHERKUN™" loading="lazy"></div>
+      <div class="vp"><img src="img/site-pasha.webp" alt="Сайт Паши — CHERKUN™" loading="lazy"></div>
       <div class="cap mono"><span>Паша · креатор · CHERKUN™</span><a class="go-site" href="https://pavel-cherkun.github.io/cherkun/" target="_blank" rel="noopener">Портфолио Паши <i>↗</i></a></div>
     </div>
     <div class="screen screen-anton" data-who="anton">
       <div class="chrome mono"><i></i><i></i><i></i><span>frosti71fros-pixel.github.io/anton-fros</span></div>
-      <div class="vp"><img src="img/site-anton.jpg" alt="Сайт Антона — ANTON FROS" loading="lazy"></div>
+      <div class="vp"><img src="img/site-anton.webp" alt="Сайт Антона — ANTON FROS" loading="lazy"></div>
       <div class="cap mono"><span>Антон · арт-директор · ANTON FROS</span><a class="go-site" href="https://frosti71fros-pixel.github.io/anton-fros/" target="_blank" rel="noopener">Портфолио Антона <i>↗</i></a></div>
     </div>
     <button class="close" type="button" id="close" aria-label="Закрыть">Закрыть <span aria-hidden="true">✕</span></button>
@@ -1089,7 +1091,7 @@
 <!-- открытый кейс: «портянка» с сайта героя, по бокам головы комментируют -->
 <div class="cv" id="cv" role="dialog" aria-modal="true" aria-labelledby="cvT" hidden>
   <div class="cv-back" data-close></div>
-  <div class="cv-hd cv-hd-pasha" style="--c:#ff6a13;--fx:-1" aria-hidden="true"><div class="cv-say"><b>PASHA_:</b><span></span><i></i></div><img src="img/head-pasha.png" alt=""></div>
+  <div class="cv-hd cv-hd-pasha" style="--c:#ff6a13;--fx:-1" aria-hidden="true"><div class="cv-say"><b>PASHA_:</b><span></span><i></i></div><img src="img/head-pasha.webp" alt=""></div>
   <article class="cv-panel" id="cvPanel">
     <header class="cv-top">
       <div><div class="cv-k mono" id="cvK"></div><h3 class="cv-t" id="cvT"></h3><div class="cv-m mono" id="cvM"></div></div>
@@ -1097,7 +1099,7 @@
     </header>
     <div class="cv-body" id="cvBody"></div>
   </article>
-  <div class="cv-hd cv-hd-anton" style="--c:#ff2b2b;--fx:-1" aria-hidden="true"><div class="cv-say"><b>ANTON_:</b><span></span><i></i></div><img src="img/head-anton.png" alt=""></div>
+  <div class="cv-hd cv-hd-anton" style="--c:#ff2b2b;--fx:-1" aria-hidden="true"><div class="cv-say"><b>ANTON_:</b><span></span><i></i></div><img src="img/head-anton.webp" alt=""></div>
 </div>
 
 <script src="data/cases.js"></script>
@@ -1145,7 +1147,7 @@
       function item(p, a){
         var pc = p && pBy[p], ac = a && aBy[a];
         if (!pc && !ac) return null;
-        var cover = ac && ACOVER_FIRST[a] ? 'img/anton/' + ACOVER[a] + '.jpg' : pc ? 'img/pasha/' + (PCOVER[p] || p) + '.jpg' : ACOVER[a] ? 'img/anton/' + ACOVER[a] + '.jpg' : /^https?:/.test(ac.c) ? ac.c : AB + ac.c;
+        var cover = ac && ACOVER_FIRST[a] ? 'img/anton/' + ACOVER[a] + '.webp' : pc ? 'img/pasha/' + (PCOVER[p] || p) + '.webp' : ACOVER[a] ? 'img/anton/' + ACOVER[a] + '.webp' : /^https?:/.test(ac.c) ? ac.c : AB + ac.c;
         return {p: pc ? p : null, a: ac ? a : null, pc: pc, ac: ac, shared: !!(pc && ac) || !!(ac && A_SHARED[a]),
           title: pc ? pc.title : ac.t, meta: pc ? pc.meta : (ac.sub ? ac.sub + ' · ' : '') + (ac.tags || ''), cover: cover};
       }
@@ -1174,7 +1176,7 @@
       arrL.addEventListener('click', function(){ go(idx - 1); });
       arrR.addEventListener('click', function(){ go(idx + 1); });
       var tabs = [].slice.call(s2el.querySelectorAll('.s2-tab'));
-      var HEAD = {pasha:'<img src="img/head-pasha.png" alt="">', anton:'<img src="img/head-anton.png" alt="">'};
+      var HEAD = {pasha:'<img src="img/head-pasha.webp" alt="">', anton:'<img src="img/head-anton.webp" alt="">'};
       function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
       function pad2(n){ return (n < 10 ? '0' : '') + n; }
       tabs.forEach(function(t){ t.querySelector('.tb-n').textContent = WORKS.L[t.dataset.tab].length; });
@@ -1184,7 +1186,17 @@
       function isMob(){ return (s2el.clientWidth || innerWidth) <= 800; }
       function go(i){ idx = Math.max(0, Math.min(cards.length - 1, Math.round(i))); syncArr(); mobBg(); }
       // на телефоне наведения нет: фон — картинки того кейса, что сейчас по центру
-      function mobBg(){ var c = cards[idx]; if (isMob() && c && c.dataset.i) bgShow(WORKS.L[cur][+c.dataset.i], true); }
+      // на телефоне фон кейса включается, только когда экран кейсов уже въезжает в окно — иначе его 14 картинок грузятся на старте
+      var bgWait = false;
+      function mobBg(){
+        var c = cards[idx]; if (!isMob() || !c || !c.dataset.i) return;
+        // пока раскладка ещё не «плоская» (страница не дорисована), координатам верить нельзя — ждём
+        if (!document.documentElement.classList.contains('flat') || s2el.getBoundingClientRect().top > innerHeight * .6) { bgWait = true; return; }
+        bgWait = false; bgShow(WORKS.L[cur][+c.dataset.i], true);
+      }
+      function bgCheck(){ if (bgWait) mobBg(); }
+      addEventListener('scroll', bgCheck, {passive: true});
+      addEventListener('load', function(){ setTimeout(bgCheck, 100); });
       function syncArr(){ arrL.disabled = idx <= 0; arrR.disabled = idx >= cards.length - 1; }
       window.s2Wheel = {
         step: function(){ return false; }   // скролл кейсы не листает — только стрелки и свайп
@@ -1461,17 +1473,17 @@
     // 2. Первый экран: курсор слева — фоном слайд-шоу кейсов Паши, справа — Антона
     var CASES = {
       pasha: ['zaklinateli','xroniki-izory','tresnutye-3','ozon-x-fandom-fest','diksi-klipersy','diksi-dino','sinegrivyi-lev-talisman-fk-zenit','purr-love','dogs']
-        .map(function(n){ return 'img/pasha/' + n + '.jpg'; }),
+        .map(function(n){ return 'img/pasha/' + n + '.webp'; }),
       anton: [
-        'img/anton/pbp.jpg',
-        'img/anton/tevredens-type.jpg',
-        'img/anton/zenit-lev.jpg',
-        'img/anton/avangard.jpg',
-        'img/anton/ebenya.jpg',
-        'img/anton/typography-fashion.jpg',
-        'img/anton/xroniki-izory.jpg',
-        'img/anton/terror.jpg',
-        'img/anton/belyi-kot.jpg'
+        'img/anton/pbp.webp',
+        'img/anton/tevredens-type.webp',
+        'img/anton/zenit-lev.webp',
+        'img/anton/avangard.webp',
+        'img/anton/ebenya.webp',
+        'img/anton/typography-fashion.webp',
+        'img/anton/xroniki-izory.webp',
+        'img/anton/terror.webp',
+        'img/anton/belyi-kot.webp'
       ]
     };
     var side = null, timers = {}, idx = {pasha:0, anton:0};
@@ -1565,7 +1577,7 @@
     // чтобы линия-выноска упиралась ровно в контур
     var SIL = {};
     ['pasha', 'anton'].forEach(function(who){
-      var img = new Image(); img.src = 'img/head-' + who + '.png';
+      var img = new Image(); img.src = 'img/head-' + who + '.webp';
       img.onload = function(){
         var W = 120, H = Math.round(120 * img.height / img.width), c = document.createElement('canvas');
         c.width = W; c.height = H; var g = c.getContext('2d'); g.drawImage(img, 0, 0, W, H);
@@ -1885,7 +1897,7 @@
     var current = null, anim = null, lastFocus = null;
     function openLb(who){
       current = who; lastFocus = document.activeElement;
-      lbHead.src = 'img/head-' + who + '.png';
+      lbHead.src = 'img/head-' + who + '.webp';
       lb.classList.remove('is-pasha', 'is-anton'); lb.classList.add('is-' + who);
       lb.hidden = false; document.body.classList.add('lb-lock');
       requestAnimationFrame(function(){ requestAnimationFrame(function(){ lb.classList.add('open'); }); });
@@ -1965,7 +1977,7 @@
         var d = PF[who];
         pf.style.setProperty('--c', d.c);
         pf.classList.remove('is-pasha', 'is-anton'); pf.classList.add('is-' + who);
-        document.getElementById('pfHead').src = 'img/head-' + who + '.png';
+        document.getElementById('pfHead').src = 'img/head-' + who + '.webp';
         document.getElementById('pfRole').textContent = d.role;
         document.getElementById('pfName').textContent = d.name;
         document.getElementById('pfBio').textContent = window.nbsp(d.bio);
@@ -2165,7 +2177,7 @@
         x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, c.height);
         base[k] = c; cache = {};
       };
-      im.src = 'img/head-' + k + '.png';
+      im.src = 'img/head-' + k + '.webp';
     });
     function sprite(k, h){
       var b = base[k]; if (!b) return null;
@@ -2746,7 +2758,7 @@
     function showPop(){
       var t = TG[who], str = window.nbsp(pick(BRIEF)), i = 0, go = popEl.querySelector('.ar-pop-go');
       popEl.style.setProperty('--c', COL[who]);
-      popEl.querySelector('.ar-pop-h').src = 'img/head-' + who + '.png';
+      popEl.querySelector('.ar-pop-h').src = 'img/head-' + who + '.webp';
       popEl.style.setProperty('--fx', NATIVE[who]);   // голова слева от текста — смотрит на него (вправо)
       popEl.querySelector('.ar-pop-k').innerHTML = '[ <b>' + NAME[who] + '_</b> ' + t.role + ' ]';
       go.href = t.url; go.innerHTML = 'Написать ' + t.to + ' ' + TGIC;
@@ -3109,6 +3121,25 @@
     }
     addEventListener('scroll', function(){ if (!raf) raf = requestAnimationFrame(tick); }, {passive:true});
     raf = requestAnimationFrame(tick);
+  })();
+  // видео в «Contact us» грузится и играет, только когда экран контактов виден или рядом
+  // (на десктопе экраны лежат стопкой и показываются классом .vis, на телефоне идут подряд)
+  (function(){
+    var v = document.getElementById('s5vid'), sec = document.getElementById('s5'); if (!v || !sec) return;
+    var on = false, q = 0;
+    function check(){
+      q = 0;
+      var r = sec.getBoundingClientRect();
+      var near = getComputedStyle(sec).visibility !== 'hidden' && r.bottom > -600 && r.top < innerHeight + 600;
+      if (near === on) return;
+      on = near;
+      if (on) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause();
+    }
+    function soon(){ if (!q) q = requestAnimationFrame(check); }
+    addEventListener('scroll', soon, {passive: true});
+    addEventListener('resize', soon);
+    new MutationObserver(soon).observe(sec, {attributes: true, attributeFilter: ['class']});
+    check();
   })();
 </script>
 </body>

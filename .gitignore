@@ -1,5 +1,5 @@
 # Публикуем только сам сайт. Всё остальное (исходники 4096 px, бэкапы,
-# заметки, скрипты, черновики) остаётся локально.
+# заметки, скрипты, черновики, старые PNG/JPG до перевода в WebP) остаётся локально.
 /*
 !/.gitignore
 !/.nojekyll
@@ -7,16 +7,18 @@
 !/img/
 
 /img/*
-!/img/kv.jpg
 !/img/og-duo.jpg
 !/img/cursor-*.svg
 !/img/favicon.svg
-!/img/head-pasha.png
-!/img/head-anton.png
-!/img/site-pasha.jpg
-!/img/site-anton.jpg
+!/img/head-pasha.webp
+!/img/head-anton.webp
+!/img/site-pasha.webp
+!/img/site-anton.webp
 !/img/anton/
+/img/anton/*.jpg
 !/img/pasha/
+/img/pasha/*.jpg
 !/data/
 !/img/pack/
+/img/pack/*.jpg
 !/img/contact.mp4
