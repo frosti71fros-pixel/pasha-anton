@@ -217,7 +217,9 @@
   .wc-hd{display:inline-flex;flex:none}
   .wc-hd img{display:block;height:calc(var(--w) * .14);width:auto;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
   .wc-hd img + img{margin-left:calc(var(--w) * -.03)}
-  .wc-t b{padding:5px 8px;background:var(--c);color:#000;font:700 clamp(13px,1.25vw,19px)/1 var(--body);text-transform:uppercase}
+  /* плашка заголовка обтягивает каждую строку по её тексту: при переносе справа нет пустого хвоста цвета */
+  .wc-t b{padding:calc(5px - .175em) 0;color:#000;font:700 clamp(13px,1.25vw,19px)/1.35 var(--body);text-transform:uppercase}
+  .wc-t b span{padding:calc(5px - .125em) 8px;background:var(--c);-webkit-box-decoration-break:clone;box-decoration-break:clone}
   .wc-meta i{font-style:normal;font-size:10px;letter-spacing:.06em;text-transform:uppercase;padding:3px 6px;background:#0b0b0c;color:#fff}
   .wc:hover .wc-cover{transform:scale(1.06)}
   .wc:hover .wc-hd img{animation:popnod .5s ease}
@@ -1146,7 +1148,7 @@
       var ACOVER = {'pbp':'pbp', 'tevredens-type':'tevredens-type', 'avangard':'avangard', 'ebenya':'ebenya', 'type-fashion':'typography-fashion', 'terror':'terror', 'belyi-kot':'belyi-kot', 'zenit-lion':'zenit-lev', 'izhora':'xroniki-izory-card', 'diksi-dino':'diksi-dino', 'apicenna':'apicenna'};
       var ACOVER_FIRST = {'diksi-dino':1, 'izhora':1};   // общие кейсы, где обложка берётся с сайта Антона
       // свои превью для карточек: Клипперсы, Заклинатели, Треснутые — обложки с Behance, Ozon — обложка Ozon Corp с Dprofile
-      var PCOVER = {'diksi-klipersy':'diksi-klipersy-card', 'zaklinateli':'zaklinateli-card', 'ozon-x-fandom-fest':'ozon-x-fandom-fest-card', 'tresnutye-3':'tresnutye-3-card', 'sinegrivyi-lev-talisman-fk-zenit':'sinegrivyi-lev-talisman-fk-zenit-card'};
+      var PCOVER = {'dogs':'dogs-card', 'diksi-klipersy':'diksi-klipersy-card', 'zaklinateli':'zaklinateli-card', 'ozon-x-fandom-fest':'ozon-x-fandom-fest-card', 'tresnutye-3':'tresnutye-3-card', 'sinegrivyi-lev-talisman-fk-zenit':'sinegrivyi-lev-talisman-fk-zenit-card'};
       // общие кейсы, которых нет на сайте Паши: данные с сайта Антона, но кейс считается общим и есть во вкладке Паши
       var A_SHARED = {'apicenna':1};
       var ANTON_LIST = ['pbp', 'tevredens-type', 'zenit-lion', 'avangard', 'ebenya', 'type-fashion', 'izhora', 'luns-muns', 'samurai', 'nowatorus', 'kontakt', 'teremok', 'purr-love', 'diksi-dino', 'apicenna', 'terror'];
@@ -1267,7 +1269,7 @@
           return '<button class="wc" type="button" data-i="' + i + '" style="--c:' + c + '" aria-label="' + esc(it.title) + '">' +
             '<img class="wc-cover" src="' + esc(it.cover) + '" alt="" loading="lazy">' +
             '<span class="wc-num">' + pad2(i + 1) + '</span>' +
-            '<span class="wc-meta mono"><span class="wc-t"><span class="wc-hd">' + heads + '</span><b>' + esc(nbsp(it.title)) + '</b></span><i>' + esc(nbsp(it.meta)) + '</i></span></button>';
+            '<span class="wc-meta mono"><span class="wc-t"><span class="wc-hd">' + heads + '</span><b><span>' + esc(nbsp(it.title)) + '</span></b></span><i>' + esc(nbsp(it.meta)) + '</i></span></button>';
         }).join('') + (rest > 0 ? '<button class="wc wc-more" type="button" data-more="1" aria-label="Смотреть ещё кейсы"><span class="wc-more-c"><svg class="wc-more-a" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 21h23l-9.5-9.5 4.2-4.2L42.4 24 25.7 40.7l-4.2-4.2L31 27H8z" fill="currentColor"/></svg></span><span class="wc-more-s mono">Смотреть ещё</span><span class="wc-more-n mono">+' + rest + ' ' + (rest === 1 ? 'кейс' : rest < 5 ? 'кейса' : 'кейсов') + '</span></button>' : '');
         cards = [].slice.call(wheel.querySelectorAll('.wc'));
         cards.forEach(function(c, i){
