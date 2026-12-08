@@ -1188,13 +1188,20 @@
                 ['Идея', 'Истины нет. Есть то, что ты удержишь. Постапокалипсис, где девять рас делят одну карту, и у каждой своя правда, экономика и советник'],
                 ['Как играется', 'Изометрическая стратегия по главам. Подземелье, земля и небо: три слоя одной войны, между ними лифты, люки и порталы. Первая глава начинается с лампы: последняя лампочка на сто вёрст, и дед бережёт её двадцать лет'],
                 ['Где', 'В браузере, с телефона и с мыши, без установки']],
-          shots:[G + 'pepel/chapter.webp', [G + 'pepel/ground.webp', G + 'pepel/ground2.webp'], G + 'pepel/sky.webp']}
+          shots:[G + 'pepel/chapter.webp', [G + 'pepel/ground.webp', G + 'pepel/ground2.webp'], G + 'pepel/sky.webp']},
+        // игра Антона: без ролика, сверху титульный экран, кнопка «Играть» открывает саму игру (один html)
+        {id:'moon', anton:true, title:'Лунный замок', meta:'Пет-игра · квест · демо', cover:G + 'moon/title.webp', play:G + 'moon/game.html', top:G + 'moon/title.webp',
+          info:[['Жанр', 'Квест в готическом стиле с элементами триллера и детектива'],
+                ['Персонажи', 'Основаны на авторских картинах Антона'],
+                ['Завязка', 'Письмо без обратного адреса, печать в виде полумесяца. Хозяйка старого замка Луна приглашает погостить, а в общем зале уже ждут все обитатели замка'],
+                ['Статус', 'Демо-версия, играется прямо в браузере']],
+          shots:[G + 'moon/hall.webp', [G + 'moon/choice.webp', G + 'moon/ronin.webp']]}
       ].map(function(g){
         var imgs = [g.cover]; g.shots.forEach(function(x){ imgs = imgs.concat(x); });
-        return {p: g.shared ? null : 'game-' + g.id, a: null, game: g, shared: !!g.shared, title: g.title, meta: g.meta, cover: g.cover,
+        return {p: g.shared || g.anton ? null : 'game-' + g.id, a: g.anton ? 'game-' + g.id : null, game: g, shared: !!g.shared, title: g.title, meta: g.meta, cover: g.cover,
           imgs: imgs.filter(function(s, i, a){ return a.indexOf(s) === i; })};
       });
-      GAMES.forEach(function(it){ L.pasha.push(it); if (it.shared) L.anton.push(it); });
+      GAMES.forEach(function(it){ if (!it.game.anton) L.pasha.push(it); if (it.shared || it.game.anton) L.anton.push(it); });
       Object.keys(L).forEach(function(k){ if (L[k]) L[k] = L[k].filter(Boolean); });
       // порядок «Все кейсы»: Синегривый лев, Заклинатели, PBP, затем остальные общие, затем личные через один (Паша, Антон…)
       var TOP = [['sinegrivyi-lev-talisman-fk-zenit', 'zenit-lion'], ['zaklinateli', null], [null, 'pbp']];
@@ -1221,8 +1228,9 @@
         l.splice(xi < 0 ? ci : xi + 1, 0, c);
       });
       // во вкладке Паши и во «Всех кейсах» все игры идут подряд сразу за «Хрониками Ижоры»: Курьер, Vibe City, Война с энтропией
+      (function(l){ var mi = l.findIndex(function(it){ return it.game && it.game.id === 'moon'; }); if (mi < 0) return; var m = l.splice(mi, 1)[0], ci = l.findIndex(function(it){ return it.game && it.game.id === 'courier'; }); l.splice(ci < 0 ? l.length : ci + 1, 0, m); })(L.anton);
       [L.pasha, L.both].forEach(function(l){
-        var games = ['courier', 'vibe', 'pepel'].map(function(id){ var i = l.findIndex(function(it){ return it.game && it.game.id === id; }); return i < 0 ? null : l.splice(i, 1)[0]; }).filter(Boolean);
+        var games = ['courier', 'vibe', 'moon', 'pepel'].map(function(id){ var i = l.findIndex(function(it){ return it.game && it.game.id === id; }); return i < 0 ? null : l.splice(i, 1)[0]; }).filter(Boolean);
         var xi = l.findIndex(function(it){ return it.p === 'xroniki-izory'; });
         l.splice.apply(l, [xi < 0 ? 0 : xi + 1, 0].concat(games));
       });
@@ -1462,7 +1470,8 @@
         }
         if (it.game) {
           var g = it.game, gi = '', still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-          h += '<div class="cv-game' + (g.phone ? ' cv-phone' : '') + '"><video src="' + esc(g.video) + '" poster="' + esc(g.poster) + '" muted loop playsinline ' + (still ? 'controls preload="none"' : 'autoplay') + '></video></div>';
+          if (g.video) h += '<div class="cv-game' + (g.phone ? ' cv-phone' : '') + '"><video src="' + esc(g.video) + '" poster="' + esc(g.poster) + '" muted loop playsinline ' + (still ? 'controls preload="none"' : 'autoplay') + '></video></div>';
+          else if (g.top) h += img(g.top);
           g.info.forEach(function(r){ gi += '<dt>' + esc(r[0]) + '</dt><dd>' + esc(tidy(r[1])) + '</dd>'; });
           h += '<dl class="cv-info">' + gi + '</dl>';
           g.shots.forEach(function(x){
@@ -1470,8 +1479,8 @@
             else h += img(x);
           });
           h += '<div class="cv-end">';
-          if (g.play) h += '<a class="cv-go" style="--c:#ff6a13" href="' + g.play + '" target="_blank" rel="noopener">Играть <i>↗</i></a>';
-          h += '<a class="cv-go" style="--c:' + (it.shared ? '#ff2b2b' : '#ff6a13') + '" href="https://pavel-cherkun.github.io/betamoderngames/" target="_blank" rel="noopener">Все игры Паши: Betamodern Games <i>↗</i></a>';
+          if (g.play) h += '<a class="cv-go" style="--c:' + (g.anton ? '#ff2b2b' : '#ff6a13') + '" href="' + g.play + '" target="_blank" rel="noopener">Играть <i>↗</i></a>';
+          if (!g.anton) h += '<a class="cv-go" style="--c:' + (it.shared ? '#ff2b2b' : '#ff6a13') + '" href="https://pavel-cherkun.github.io/betamoderngames/" target="_blank" rel="noopener">Все игры Паши: Betamodern Games <i>↗</i></a>';
           return h + '</div>';
         }
         if (it.pc) {
@@ -1496,7 +1505,7 @@
       function openCase(it){
         if (!it) return;
         mode = it; said = {}; lastFocus = document.activeElement;
-        document.getElementById('cvK').innerHTML = it.game ? (it.shared ? '[ <b style="color:#ff6a13">PASHA_</b> &amp; <b style="color:#ff2b2b">ANTON_</b> пет-игра ]' : '[ <b style="color:#ff6a13">PASHA_</b> пет-игра ]') : it.shared ? '[ <b style="color:#ff6a13">PASHA_</b> &amp; <b style="color:#ff2b2b">ANTON_</b> общий кейс ]' : it.p ? '[ <b style="color:#ff6a13">PASHA_</b> creative ]' : '[ <b style="color:#ff2b2b">ANTON_</b> art director ]';
+        document.getElementById('cvK').innerHTML = it.game ? (it.game.anton ? '[ <b style="color:#ff2b2b">ANTON_</b> пет-игра ]' : it.shared ? '[ <b style="color:#ff6a13">PASHA_</b> &amp; <b style="color:#ff2b2b">ANTON_</b> пет-игра ]' : '[ <b style="color:#ff6a13">PASHA_</b> пет-игра ]') : it.shared ? '[ <b style="color:#ff6a13">PASHA_</b> &amp; <b style="color:#ff2b2b">ANTON_</b> общий кейс ]' : it.p ? '[ <b style="color:#ff6a13">PASHA_</b> creative ]' : '[ <b style="color:#ff2b2b">ANTON_</b> art director ]';
         document.getElementById('cvT').textContent = it.title;
         document.getElementById('cvM').textContent = it.meta;
         body.innerHTML = blocksHTML(it);
