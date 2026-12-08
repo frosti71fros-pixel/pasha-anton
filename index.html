@@ -162,7 +162,7 @@
   .intro{position:relative;height:280svh}
   .intro-pin{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--bg)}
   .intro-pin .hero{position:absolute;inset:0;height:100%;min-height:0;transform-origin:50% 50%;background:var(--bg)}
-  .s2{position:absolute;inset:0;background:#e9e9e6;color:#000;visibility:hidden;overflow:hidden}
+  .s2{position:absolute;inset:0;background:#e9e9e6;color:#000;visibility:hidden;overflow:hidden;overflow:clip}
   .s2.on{visibility:visible}
   /* 2 — кейсы: шапка с тремя табами, ниже большие горизонтальные карточки веером на дуге колеса.
      Скролл на этом экране поворачивает колесо на одну карточку, дуга чуть ходит за мышью */
@@ -746,13 +746,16 @@
     /* 1. первый экран: головы по очереди увеличиваются сами, фоном — кейсы героя на весь экран, реплики над и под головами */
     .hero .bubble{display:block;width:max-content;min-width:0;max-width:calc(100vw - 2 * var(--pad));padding:10px 12px}
     .hero .links,.hero .trk{display:none}
-    .bubble-pasha,.bubble-pasha.mine{right:auto;left:0;top:auto;bottom:calc(100% + 16px)}
-    .bubble-anton,.bubble-anton.mine{left:auto;right:0;top:calc(100% + 16px)}
+    /* реплики выровнены по полям экрана (сцена уже экрана), а не по краю сцены — иначе вылезают за край */
+    .bubble-pasha,.bubble-pasha.mine{right:auto;left:calc((var(--S) - 100vw) / 2 + var(--pad));top:auto;bottom:calc(100% + 16px)}
+    .bubble-anton,.bubble-anton.mine{left:auto;right:calc((var(--S) - 100vw) / 2 + var(--pad));top:calc(100% + 16px)}
+    /* головы ниже шапки с кнопками и с местом под реплику сверху и снизу */
+    .hero{padding-top:88px;box-sizing:border-box}
     .b-head{font-size:10px}
     .b-body{margin:8px 0;font-size:16px}
     .bubble.mine .b-body{font-size:24px}
     .b-foot{font-size:9px}
-    .stage{--S:min(calc(100vw - 2 * var(--pad)), calc(100svh - 320px))}
+    .stage{--S:min(calc(100vw - 2 * var(--pad)), calc(100svh - 360px))}
 
     /* 2. кейсы: крупный заголовок, табы в одну строку со свайпом, без стрелок; фоном — картинки кейса на экране */
     .s2-title{font-size:16vw}
@@ -1284,7 +1287,9 @@
         if (b.dataset.more) { showMore(); return; }
         openCase(WORKS.L[cur][+b.dataset.i]);
       });
-      tabs.forEach(function(t){ t.addEventListener('click', function(){ if (t.dataset.tab !== cur) render(t.dataset.tab); if (isMob()) t.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'}); }); });
+      tabs.forEach(function(t){ t.addEventListener('click', function(){ if (t.dataset.tab !== cur) render(t.dataset.tab); }); });
+      // экран кейсов никогда не должен прокручиваться сам по себе (фокус/scrollIntoView в iOS сдвигали его вбок)
+      s2el.addEventListener('scroll', function(){ if (s2el.scrollLeft || s2el.scrollTop) { s2el.scrollLeft = 0; s2el.scrollTop = 0; } }, {passive:true});
       // телефон: табы листаются свайпом — в конце ленты подсказка гаснет; при первом показе лента сама чуть «подмигивает»
       var tabsEl = s2el.querySelector('.s2-tabs'), headEl = s2el.querySelector('.s2-head');
       function tabsEnd(){ var end = tabsEl.scrollLeft + tabsEl.clientWidth >= tabsEl.scrollWidth - 4; tabsEl.classList.toggle('end', end); headEl.classList.toggle('end', end); }
