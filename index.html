@@ -1205,6 +1205,12 @@
       var ownP = L.pasha.filter(function(it){ return !it.shared && !used[key(it)]; }), ownA = L.anton.filter(function(it){ return !it.shared && !used[key(it)]; });
       for (var i = 0; i < Math.max(ownP.length, ownA.length); i++) { add(ownP[i]); add(ownA[i]); }
       L.both = all;
+      // Vibe City и «Треснутые 3» меняются местами во всех вкладках, где есть оба
+      function swap(list, f1, f2){ var i = list.findIndex(f1), j = list.findIndex(f2); if (i < 0 || j < 0) return; var t = list[i]; list[i] = list[j]; list[j] = t; }
+      ['both', 'pasha'].forEach(function(k){ swap(L[k], function(it){ return it.p === 'tresnutye-3'; }, function(it){ return it.game && it.game.id === 'vibe'; }); });
+      // во вкладке Паши DOGS — самый последний
+      var di = L.pasha.findIndex(function(it){ return it.p === 'dogs'; });
+      if (di >= 0) L.pasha.push(L.pasha.splice(di, 1)[0]);
       return {L: L, PB: PB, AB: AB, AA: AA};
     })();
     (function(){
