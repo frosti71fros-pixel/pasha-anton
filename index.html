@@ -1218,6 +1218,12 @@
         var c = l.splice(ci, 1)[0], xi = l.findIndex(function(it){ return it.p === 'xroniki-izory' || it.a === 'izhora'; });
         l.splice(xi < 0 ? ci : xi + 1, 0, c);
       });
+      // во вкладке Паши все игры идут подряд сразу за «Хрониками Ижоры»: Курьер, Vibe City, Война с энтропией
+      (function(l){
+        var games = ['courier', 'vibe', 'pepel'].map(function(id){ var i = l.findIndex(function(it){ return it.game && it.game.id === id; }); return i < 0 ? null : l.splice(i, 1)[0]; }).filter(Boolean);
+        var xi = l.findIndex(function(it){ return it.p === 'xroniki-izory'; });
+        l.splice.apply(l, [xi < 0 ? 0 : xi + 1, 0].concat(games));
+      })(L.pasha);
       return {L: L, PB: PB, AB: AB, AA: AA};
     })();
     (function(){
