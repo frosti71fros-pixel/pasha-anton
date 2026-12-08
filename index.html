@@ -1211,6 +1211,13 @@
       // во вкладке Паши DOGS — самый последний
       var di = L.pasha.findIndex(function(it){ return it.p === 'dogs'; });
       if (di >= 0) L.pasha.push(L.pasha.splice(di, 1)[0]);
+      // «Курьер» — сразу после «Хроник Ижоры» во всех вкладках
+      ['both', 'pasha', 'anton'].forEach(function(k){
+        var l = L[k], ci = l.findIndex(function(it){ return it.game && it.game.id === 'courier'; });
+        if (ci < 0) return;
+        var c = l.splice(ci, 1)[0], xi = l.findIndex(function(it){ return it.p === 'xroniki-izory' || it.a === 'izhora'; });
+        l.splice(xi < 0 ? ci : xi + 1, 0, c);
+      });
       return {L: L, PB: PB, AB: AB, AA: AA};
     })();
     (function(){
