@@ -8,6 +8,7 @@
 
 /img/*
 !/img/kv.jpg
+!/img/og-duo.jpg
 !/img/cursor-*.svg
 !/img/favicon.svg
 !/img/head-pasha.png
