@@ -847,6 +847,12 @@
     .ar-cb.on{background:var(--c,#ff6a13);border-color:var(--c,#ff6a13)}
     .ar-hint{padding:14px;border:2px dashed #555;color:#c9c9cc;font:600 13px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-align:center}
   }
+
+  /* кейс пет-игры: ролик геймплея сверху, у телефонной игры — по центру на светлом фоне */
+  .cv-game{background:#0b0b0c;border:3px solid #000}
+  .cv-game video{display:block;width:100%;height:auto}
+  .cv-game.cv-phone{background:#fff7e0;display:flex;justify-content:center;padding:4% 0}
+  .cv-game.cv-phone video{width:auto;max-width:100%;height:min(70svh,680px)}
 </style>
 </head>
 <body>
@@ -1156,11 +1162,42 @@
         pasha: PP.map(function(c){ return item(c.slug, p2a[c.slug]); }).concat(Object.keys(A_SHARED).map(function(id){ return item(null, id); })),
         anton: ANTON_LIST.map(function(id){ return item(a2p[id], id); })
       };
+
+      // Пет-игры Паши — такие же карточки и кейсы, как работы. «Курьер» общий: Паша — игра и сюжет, Антон — мир и персонажи
+      var G = 'img/games/';
+      var GAMES = [
+        {id:'courier', shared:true, title:'Курьер', meta:'Пет-игра · браузер · в разработке', cover:G + 'courier/1.webp',
+          video:G + 'courier.mp4', poster:G + 'courier.webp',
+          info:[['Кто что делал', 'Паша: идея, геймдизайн, сюжет и код. Антон: мир и персонажи, арты курьера и девчонки-непися'],
+                ['Идея', 'Вечная зима, над городом строят сферу Дайсона. Город поделили корпорации, у которых нет имён, только цвета. Ты курьер с каморкой и самокатом, и одна доставка тянет тебя от заказов до синдиката'],
+                ['Как играется', 'Два режима в одном мире. По городу едешь на самокате в изометрии, на улице слезаешь и идёшь пешком в пиксельном 2.5D. Погони с охраной на хвосте, диалоги с портретами, своя каморка с терминалом заказов'],
+                ['Статус', 'В разработке. Пролог в поезде, вокзал, каморка, улица и погоня уже собраны']],
+          shots:[G + 'courier/city.webp', [G + 'courier/room.webp', G + 'courier/station.webp'], G + 'courier/train.webp']},
+        {id:'vibe', title:'Vibe City', meta:'Пет-игра · телефон · 2026', cover:G + 'vibe/cover.webp', play:'https://pavel-cherkun.github.io/vibe/',
+          video:G + 'vibe.mp4', poster:G + 'vibe.webp', phone:true,
+          info:[['Роль Паши', 'Идея, сценарий, тексты, геймдизайн и код'],
+                ['Идея', 'Сатира на супер-аппы. Банк, такси, доставка, работа, знакомства и жильё живут в одном приложении, а Корпорация очень о тебе заботится. И считает каждый рубль'],
+                ['Как играется', 'Тамагочи, RPG и песочница цифровой жизни в телефоне. Восемь навыков, двенадцать жителей со своим режимом дня и Вайбот, который всегда рядом. Три концовки: стать легендой города или обанкротиться'],
+                ['Где', 'В браузере телефона, одной рукой. Ставится на главный экран как приложение']],
+          shots:[G + 'vibe/cover.webp', [G + 'vibe/1.webp', G + 'vibe/2.webp', G + 'vibe/3.webp', G + 'vibe/4.webp']]},
+        {id:'pepel', title:'Война с энтропией', meta:'Пет-игра · стратегия · браузер', cover:G + 'pepel/cover.webp', play:'https://pavel-cherkun.github.io/pepelny-predel/',
+          video:G + 'pepel.mp4', poster:G + 'pepel.webp',
+          info:[['Роль Паши', 'Геймдизайн, сюжет, тексты и код'],
+                ['Идея', 'Истины нет. Есть то, что ты удержишь. Постапокалипсис, где девять рас делят одну карту, и у каждой своя правда, экономика и советник'],
+                ['Как играется', 'Изометрическая стратегия по главам. Подземелье, земля и небо: три слоя одной войны, между ними лифты, люки и порталы. Первая глава начинается с лампы: последняя лампочка на сто вёрст, и дед бережёт её двадцать лет'],
+                ['Где', 'В браузере, с телефона и с мыши, без установки']],
+          shots:[G + 'pepel/chapter.webp', [G + 'pepel/ground.webp', G + 'pepel/ground2.webp'], G + 'pepel/sky.webp']}
+      ].map(function(g){
+        var imgs = [g.cover]; g.shots.forEach(function(x){ imgs = imgs.concat(x); });
+        return {p: g.shared ? null : 'game-' + g.id, a: null, game: g, shared: !!g.shared, title: g.title, meta: g.meta, cover: g.cover,
+          imgs: imgs.filter(function(s, i, a){ return a.indexOf(s) === i; })};
+      });
+      GAMES.forEach(function(it){ L.pasha.push(it); if (it.shared) L.anton.push(it); });
       Object.keys(L).forEach(function(k){ if (L[k]) L[k] = L[k].filter(Boolean); });
       // порядок «Все кейсы»: Синегривый лев, Заклинатели, PBP, затем остальные общие, затем личные через один (Паша, Антон…)
       var TOP = [['sinegrivyi-lev-talisman-fk-zenit', 'zenit-lion'], ['zaklinateli', null], [null, 'pbp']];
       var used = {}, all = [];
-      function key(it){ return (it.p || '') + '|' + (it.a || ''); }
+      function key(it){ return (it.p || '') + '|' + (it.a || '') + '|' + (it.game ? it.game.id : ''); }
       function add(it){ if (it && !used[key(it)]) { used[key(it)] = 1; all.push(it); } }
       var pool = L.pasha.concat(L.anton);
       TOP.forEach(function(t){ add(pool.filter(function(it){ return (t[0] && it.p === t[0]) || (t[1] && it.a === t[1]); })[0]); });
@@ -1230,6 +1267,7 @@
       var bgBox = s2el.querySelector('.s2-bg .slides'), bgTimer = 0, bgOff = 0, bgKey = null;
       function caseImgs(it){
         if (it._imgs) return it._imgs;
+        if (it.game) return (it._imgs = it.imgs);
         var tmp = document.createElement('div'); tmp.innerHTML = blocksHTML(it);
         var list = [it.cover].concat([].map.call(tmp.querySelectorAll('img'), function(im){ return im.getAttribute('src'); }));
         list = list.filter(function(s, i){ return s && list.indexOf(s) === i; });
@@ -1239,7 +1277,7 @@
       function bgShow(it, force){
         clearTimeout(bgOff);
         if (reduce || (isMob() && !force)) return;
-        var key = (it.p || '') + '|' + (it.a || '');
+        var key = (it.p || '') + '|' + (it.a || '') + '|' + (it.game ? it.game.id : '');
         if (key !== bgKey) {
           bgKey = key; clearInterval(bgTimer); bgBox.innerHTML = '';
           var srcs = caseImgs(it), ready = [], n = 0;
@@ -1401,6 +1439,20 @@
           });
           return s;
         }
+        if (it.game) {
+          var g = it.game, gi = '', still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          h += '<div class="cv-game' + (g.phone ? ' cv-phone' : '') + '"><video src="' + esc(g.video) + '" poster="' + esc(g.poster) + '" muted loop playsinline ' + (still ? 'controls preload="none"' : 'autoplay') + '></video></div>';
+          g.info.forEach(function(r){ gi += '<dt>' + esc(r[0]) + '</dt><dd>' + esc(tidy(r[1])) + '</dd>'; });
+          h += '<dl class="cv-info">' + gi + '</dl>';
+          g.shots.forEach(function(x){
+            if (Array.isArray(x)) h += '<div class="cv-row" style="grid-template-columns:' + x.map(function(){ return '1fr'; }).join(' ') + '">' + x.map(function(s){ return img(s); }).join('') + '</div>';
+            else h += img(x);
+          });
+          h += '<div class="cv-end">';
+          if (g.play) h += '<a class="cv-go" style="--c:#ff6a13" href="' + g.play + '" target="_blank" rel="noopener">Играть <i>↗</i></a>';
+          h += '<a class="cv-go" style="--c:' + (it.shared ? '#ff2b2b' : '#ff6a13') + '" href="https://pavel-cherkun.github.io/betamoderngames/" target="_blank" rel="noopener">Все игры Паши: Betamodern Games <i>↗</i></a>';
+          return h + '</div>';
+        }
         if (it.pc) {
           var c = it.pc, info = '';
           ['role', 'Задача', 'Решение', 'Результат', 'awards'].forEach(function(k){
@@ -1423,14 +1475,15 @@
       function openCase(it){
         if (!it) return;
         mode = it; said = {}; lastFocus = document.activeElement;
-        document.getElementById('cvK').innerHTML = it.shared ? '[ <b style="color:#ff6a13">PASHA_</b> &amp; <b style="color:#ff2b2b">ANTON_</b> общий кейс ]' : it.p ? '[ <b style="color:#ff6a13">PASHA_</b> creative ]' : '[ <b style="color:#ff2b2b">ANTON_</b> art director ]';
+        document.getElementById('cvK').innerHTML = it.game ? (it.shared ? '[ <b style="color:#ff6a13">PASHA_</b> &amp; <b style="color:#ff2b2b">ANTON_</b> пет-игра ]' : '[ <b style="color:#ff6a13">PASHA_</b> пет-игра ]') : it.shared ? '[ <b style="color:#ff6a13">PASHA_</b> &amp; <b style="color:#ff2b2b">ANTON_</b> общий кейс ]' : it.p ? '[ <b style="color:#ff6a13">PASHA_</b> creative ]' : '[ <b style="color:#ff2b2b">ANTON_</b> art director ]';
         document.getElementById('cvT').textContent = it.title;
         document.getElementById('cvM').textContent = it.meta;
         body.innerHTML = blocksHTML(it);
         body.querySelectorAll('img[data-fb]').forEach(function(im){ im.addEventListener('error', function(){ if (im.dataset.fb) { im.src = im.dataset.fb; im.removeAttribute('data-fb'); } }); });
         panel.scrollTop = 0;
         cv.hidden = false; document.body.classList.add('lb-lock');
-        requestAnimationFrame(function(){ cv.classList.add('open'); });
+        panel.scrollTop = 0;   // сброс уже на видимой панели: на скрытой не срабатывал, и кейс открывался с прокруткой прошлого
+        requestAnimationFrame(function(){ panel.scrollTop = 0; cv.classList.add('open'); });
         cv.querySelector('.cv-x').focus({preventScroll:true});
         ['pasha', 'anton'].forEach(function(w){ hd[w].querySelector('.cv-say').classList.remove('on'); });
         // первым говорит хозяин кейса, следом второй
